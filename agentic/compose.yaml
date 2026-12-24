@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    environment:
+      MODEL_MODE: live
+      AGENT_MODEL: ${AGENT_MODEL:?Set AGENT_MODEL}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY}
+      WAREHOUSE_URL: ${WAREHOUSE_URL:?Set WAREHOUSE_URL}
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+  streamlit:
+    build: .
+    command:
+      - streamlit
+      - run
+      - app.py
+      - --server.address
+      - 0.0.0.0
+      - --server.fileWatcherType
+      - poll
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "${STREAMLIT_PORT:-8501}:8501"
+    depends_on:
+      - api
+    volumes:
+      - ./app.py:/app/app.py
+      - ./ui_contract.py:/app/ui_contract.py
+      - ./assets:/app/assets
