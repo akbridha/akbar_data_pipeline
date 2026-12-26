@@ -1,0 +1,8 @@
+Perbandingan antara di repo dengan di lokasi asli:
+
+1. Di sumber data (di ip internal share  192.168.132.253)
+   strukturnya 03 Procedure -> 04 FORM -> Form abc -> sub-form -> sub-sub-form-> sub-sub-sub-Form
+
+2. Di repo structure di buat flat setalah  form
+   03 Procedure -> 04 FORM -> Form abc -> sub-form -> all children
+   dan hanya perwakilan. tidak semua
